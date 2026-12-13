@@ -33,7 +33,7 @@ WORKDIR /src/tools/fwprep
 COPY tools/fwprep/go.mod tools/fwprep/go.sum ./
 RUN go mod download
 COPY tools/fwprep ./
-RUN CGO_ENABLED=1 ./with-apfs.sh build -trimpath -ldflags="-s -w" -o /build/fwprep . \
+RUN CGO_ENABLED=1 bash ./with-apfs.sh build -trimpath -ldflags="-s -w" -o /build/fwprep . \
  && MODS="$(go env GOMODCACHE)" \
  && { \
       echo "== Go $(go env GOVERSION)"; cat "$(go env GOROOT)/LICENSE"; echo; \
